@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Report Dealer Barokah</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <nav class="navbar">
+  <div class="nav-logo"> Dealer Barokah |</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Halaman</a></li>
+    <li><a href="About.html">Tentang</a></li>
+    <li><a href="contact.html">Kontak</a></li>
+  </ul>
+
+  <button class="menu-toggle" id="menuToggle">☰</button>
+</nav>
+  <p class="subtitle">Selamat datang di Dealer Motor Bekas Barokah</p>
+</header>
+
+<main class="container">
+  <aside class="card form-card">
+    <h2 id="formTitle">Tambah Laporan</h2>
+    <form id="reportForm">
+      <input type="hidden" id="reportId">
+
+      <label>Model / Judul
+        <input id="title" type="text" required placeholder="Contoh: Honda Beat 2018">
+      </label>
+
+      <label>Merek
+        <input id="brand" type="text" placeholder="Contoh: Honda">
+      </label>
+
+      <label>Tahun
+        <input id="year" type="number" min="1900" max="2099" step="1" placeholder="2018">
+      </label>
+
+      <label>Harga (IDR)
+        <input id="price" type="number" min="0" step="1000" placeholder="15000000">
+      </label>
+
+      <label>Kondisi
+        <select id="condition" class="KONDISI">
+          <option value="Bekas">Bekas</option>
+          <option value="Bagus">Bagus</option>
+          <option value="Butuh Perbaikan">Butuh Perbaikan</option>
+          <option value="Baru">Baru (jarang dipakai)</option>
+        </select>
+      </label>
+
+      <label>Catatan
+        <textarea id="notes" placeholder="Keluhan, nomor rangka/mesin (opsional)"></textarea>
+      </label>
+
+      <label>Link Foto Motor
+        <input id="imageLink" type="url" placeholder="https://i.ibb.co/.../foto.jpg">
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Simpan</button>
+        <button type="button" id="resetBtn" class="btn ghost">Reset</button>
+      </div>
+    </form>
+  </aside>
+
+  <section class="card">
+    <div class="top-controls">
+      <input id="search" class="search" type="text" placeholder="Cari (judul, merek, catatan)">
+    </div>
+
+    <div id="list" class="list grid-view"></div>
+    <div id="noData" class="no-data">Belum ada laporan. Tambah laporan di kiri.</div>
+  </section>
+</main>
+
+<footer>
+  <small>Dealer no bunga bunga, secara berkah untuk nafkah</small>
+</footer>
+
+<script src="server.js"></script>
+</body>
+</html>
